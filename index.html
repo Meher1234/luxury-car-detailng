@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Traders Luxury | Premium Auto Care</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <style>
+        :root {
+            --gold: #D4AF37;
+        }
+        body { background-color: #0a0a0a; color: white; overflow-x: hidden; }
+        
+        /* Interactive Spotlight Effect */
+        .spotlight {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(212, 175, 55, 0.15) 0%, transparent 40%);
+            z-index: 50;
+        }
+        
+        .gold-border { border-color: #D4AF37; }
+        .gold-text { color: #D4AF37; }
+        .gold-bg { background-color: #D4AF37; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div class="spotlight" id="spotlight"></div>
+
+    <nav class="flex justify-between items-center p-8 border-b border-white/10 backdrop-blur-md sticky top-0 z-40">
+        <div class="text-2xl font-bold tracking-tighter">
+            CAR<span class="gold-text">TRADERS</span>
+        </div>
+        <div class="hidden md:flex space-x-8 uppercase text-xs tracking-widest font-semibold">
+            <a href="#" class="hover:gold-text transition">Services</a>
+            <a href="#" class="hover:gold-text transition">Our Gallery</a>
+            <a href="#" class="hover:gold-text transition">Performance</a>
+            <a href="#" class="bg-white text-black px-6 py-2 rounded-full hover:gold-bg transition">Book Appointment</a>
+        </div>
+    </nav>
+
+    <main class="relative h-[90vh] flex flex-col items-center justify-center text-center px-4">
+        <h1 class="text-6xl md:text-8xl font-black uppercase mb-4 tracking-tighter">
+            Elite <span class="gold-text">Engineering.</span>
+        </h1>
+        <p class="max-w-2xl text-gray-400 text-lg md:text-xl font-light leading-relaxed">
+            High-conversion luxury auto repair for the world's most sophisticated machines. 
+            Experience the gold standard in automotive restoration.
+        </p>
+        
+        <div class="mt-12 flex flex-col md:flex-row gap-6">
+            <button class="gold-bg text-black font-bold uppercase py-4 px-10 rounded-sm hover:brightness-110 transition shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                View Services
+            </button>
+            <button class="border border-white/20 uppercase py-4 px-10 rounded-sm hover:bg-white hover:text-black transition">
+                The Workshop
+            </button>
+        </div>
+    </main>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-1 p-1">
+        <div class="aspect-square bg-zinc-900 flex flex-col justify-end p-10 group hover:bg-zinc-800 transition cursor-pointer">
+            <h3 class="gold-text text-sm uppercase tracking-widest mb-2">01</h3>
+            <h2 class="text-3xl font-bold">Engine Diagnostics</h2>
+            <p class="text-gray-500 mt-4 opacity-0 group-hover:opacity-100 transition">Precision tuning for high-performance exotics.</p>
+        </div>
+        <div class="aspect-square bg-zinc-900 flex flex-col justify-end p-10 group hover:bg-zinc-800 transition cursor-pointer border-x border-white/5">
+            <h3 class="gold-text text-sm uppercase tracking-widest mb-2">02</h3>
+            <h2 class="text-3xl font-bold">Body Craft</h2>
+            <p class="text-gray-500 mt-4 opacity-0 group-hover:opacity-100 transition">Seamless aesthetic restoration and protection.</p>
+        </div>
+        <div class="aspect-square bg-zinc-900 flex flex-col justify-end p-10 group hover:bg-zinc-800 transition cursor-pointer">
+            <h3 class="gold-text text-sm uppercase tracking-widest mb-2">03</h3>
+            <h2 class="text-3xl font-bold">Concierge Care</h2>
+            <p class="text-gray-500 mt-4 opacity-0 group-hover:opacity-100 transition">White-glove pickup and delivery services.</p>
+        </div>
+    </section>
+
+    <script>
+        const spotlight = document.getElementById('spotlight');
+        window.addEventListener('mousemove', e => {
+            spotlight.style.setProperty('--x', e.clientX + 'px');
+            spotlight.style.setProperty('--y', e.clientY + 'px');
+        });
+    </script>
+</body>
+</html>
